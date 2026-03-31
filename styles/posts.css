@@ -1,0 +1,9 @@
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+.error-message { 
+    @apply bg-red-100 text-red-700 p-3 rounded-lg border border-red-200 mb-4 block; 
+}
+.success-message { 
+    @apply bg-green-100 text-green-700 p-3 rounded-lg border border-green-200 mb-4 block; 
+}

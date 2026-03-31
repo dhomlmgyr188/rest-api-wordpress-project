@@ -1,0 +1,552 @@
+/* Public styles */
+@import url('https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap');
+
+:root{
+    --white: #ffffff;
+    --black: #000000;
+    --gray: #787878;
+    --error: #F00900;
+    --success:#00f000;
+    --primary:#E7F000;
+    --primary1:#6E7038;
+    --secondary:#0184F0;
+    --secondary1:#346C9B;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: "Science Gothic", sans-serif;
+    background: var(--secondary1)
+}
+
+.container{
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+/* error message */
+.error-message {
+    text-align: center;
+    color: var(--error);
+    background-color: var(--black);
+    border-radius: 5px;
+    font-weight: 400;
+    padding: 5px 0px;
+    font-size: 18px;
+}
+/* success message */
+.success-message{
+    text-align: center;
+    color: var(--success);
+    background-color: var(--black);
+    border-radius: 5px;
+    font-weight: 400;
+    padding: 5px 0px;
+    font-size: 18px;
+}
+/* index style */
+.index-cont{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+#loginForm{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    min-height: 400px;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: var(--secondary1);
+    transition: 0.3s ease-in-out;
+}
+table{
+    width: 100%;
+}
+caption{
+    border-radius: 5px;
+    width: 100%;
+    color: var(--primary);
+    margin-bottom: 30px;
+    font-weight: 400;
+    font-size: 36px;
+}
+label,
+label[for="url"],
+label[for="username"],
+label[for="password"]{
+    min-width: 40ox;
+    text-align: left;
+    font-weight: 400;
+    font-size: 18px;
+    padding: 10px 15px;
+    margin-right: 10px;
+    outline: none;
+    color: var(--white);
+    border-radius: 5px;
+}
+
+#createPostTitle{
+    width: 400px;
+    box-shadow: 0px 0px 2px var(--black);
+    font-weight: 400;
+    font-size: 18px;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    outline: none;
+    color: var(--black);
+    font-family: "Science Gothic", sans-serif;
+}
+#createPostTitle:focus{
+    border: 2px solid var(--black);
+}
+#editRole,
+#createRole,
+input[type="email"],
+input[type="url"],
+input[type="text"],
+input[type="password"]{
+    width: 400px;
+    box-shadow: 0px 0px 2px var(--black);
+    font-weight: 400;
+    font-size: 18px;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    outline: none;
+    color: var(--black);
+    font-family: "Science Gothic", sans-serif;
+}
+#editBio:focus,
+#createBio:focus,
+#editContent:focus,
+#createPostContent:focus,
+.posts>form>textarea:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="text"]:focus,
+input[type="password"]:focus{
+    border: 2px solid var(--black);
+}
+.posts>form>button,
+button[type="submit"]{
+    text-align: center;
+    font-weight: 700;
+    font-size: 24px;
+    padding: 5px 10px;
+    font-family: "Science Gothic", sans-serif;
+    border: 2px dashed transparent;
+    border-radius: 5px;
+    color: var(--black);
+    background-color: var(--success);
+    width: 100%;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+button:hover,
+.dis-cont>a:hover,
+.post-user-cont>a:hover,
+.posts>form>button:hover,
+button[type="submit"]:hover{
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+button:active,
+.dis-cont>a:active,
+.post-user-cont>a:active,
+.posts>form>button:active,
+button[type="submit"]:active{
+    opacity: 0.8;
+    border: 2px dotted var(--black);
+}
+
+/* dashboard style */
+.dashboard-cont{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+}
+.dash-cont{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 10px;
+    width: 40%;
+    min-height: 400px;
+    background-color: var(--primary);
+}
+.tit-us{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 80%;
+}
+.tit-us>h1{
+    border-radius: 5px;
+    color: var(--black);
+    font-weight: 400;
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+}
+.connection-status{
+    text-align: center;
+    color: var(--black);
+    background-color: var(--success);
+    padding: 5px 0px;
+    width: 100%;
+    font-weight: 400;
+    font-size: 24px;
+    border-radius: 5px;
+}
+.not-status{
+    text-align: center;
+    color: var(--black);
+    background-color: var(--error);
+    padding: 5px 0px;
+    width: 100%;
+    font-weight: 400;
+    font-size: 24px;
+    border-radius: 5px;
+}
+.post-user-cont{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    height: auto;
+    width: 80%;
+}
+
+.post-user-cont>a{
+    width: 80%;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 400;
+    font-size: 24px;
+    padding: 5px 10px;
+    font-family: "Science Gothic", sans-serif;
+    border: 2px dashed transparent;
+    border-radius: 5px;
+    color: var(--black);
+    background-color: var(--secondary);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.dis-cont{
+    display: flex;
+    justify-content: center;
+    width: 80%;
+}
+.dis-cont>a{
+    width: 100%;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+    margin-top: 20px;
+    font-size: 24px;
+    padding: 5px 12px;
+    font-family: "Science Gothic", sans-serif;
+    border: 2px dashed transparent;
+    border-radius: 5px;
+    color: var(--black);
+    background-color: var(--error);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* navbar */
+.nav{
+    position: fixed;
+    background-color: var(--secondary1);
+    top: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    height: 50px;
+    width: 100%;
+}
+
+.nav>h1{
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 36px;
+    color: var(--primary);
+}
+.nav>ul{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}      
+.nav>h2>a, 
+.nav>ul>li>a{
+    display: flex;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 5px 10px;
+    color: var(--secondary);
+    background-color: var(--white);
+    border: 1px dashed transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border-radius: 5px;
+} 
+.nav>h2>a:hover,
+.nav>ul>li>a:hover{
+    opacity: 0.9;
+} 
+
+.nav>ul>li>a:active{
+    border: 1px dashed var(--black);
+    opacity: 0.7;
+} 
+
+.nav>h2>a{
+    display: flex;
+    color: var(--error);
+    background-color: var(--black);
+}
+.nav>h2>a:active{
+    border: 1px dashed var(--error);
+    opacity: 0.7;
+}
+
+/* posts */
+.posts-cont {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    min-height: 70vh;
+}
+.posts {
+    background-color: var(--secondary1);
+    border-radius: 5px;
+    padding: 0 20px 20px;
+    margin: 100px 0 50px 0;
+    max-width: 600px;
+}
+/* create post */
+.posts>h3{
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--primary);
+    text-align: center;
+}
+.posts>form{
+    display: flex;
+    justify-content: center;
+    align-items: left;
+    flex-direction: column;
+    gap: 10px;
+}
+#editBio,
+#createBio,
+#createPostContent,
+#editContent,
+.posts>form>textarea{
+    outline: none;
+    background-color: var(--white);
+    max-height: 150px;
+    min-height: 50px;
+    width: 100%;
+    min-width: 400px;
+    max-width: 400px;
+    padding: 10px 15px;
+    overflow: auto;
+    box-shadow: 0px 0px 2px var(--black);
+    color: var(--black);
+    border: 2px solid transparent;
+    font-weight: 400;
+    font-size: 18px;
+    border-radius: 5px;
+    font-family: "Science Gothic", sans-serif;
+}
+.post-btn{
+    display: flex;
+    gap: 20px;
+}
+/* display post */
+#display/*div*/{
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    max-width: 850px;
+    padding: 0 25px 25px ;
+    box-sizing: border-box;
+}
+#displayUsers
+#displayPost/*table*/{
+    width: 100%;
+    max-width: 850px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+th,
+td{
+    border: 1px solid var(--black);
+    padding: 10px;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+ th:nth-child(1),
+ td:nth-child(1) {
+    width: 25px;   /* ID */
+    text-align: center;
+    font-weight: 700;
+}
+ th:nth-child(2),
+ td:nth-child(2) {
+    width: 200px;   /* Title */
+}
+ th:nth-child(3),
+td:nth-child(3) {
+    width: 50px;   /* Status */
+}
+ th:nth-child(4),
+ td:nth-child(4) {
+    width: 100px;   /* Actions */
+}
+
+ th{
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+    background-color: var(--gray);
+    text-align: center;
+}
+ td{
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--black);
+    background-color: var(--white);
+    text-align: center;
+    text-align: left;
+}
+#filterPosts{
+    cursor: pointer;
+    box-shadow: 0px 0px 2px var(--black);
+    margin-bottom: 10px;
+    font-weight: 400;
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    outline: none;
+    color: var(--black);
+    font-family: "Science Gothic", sans-serif;
+}
+#filterPosts:focus{
+    border: 2px solid var(--black);
+}
+/* edit */
+#edit{
+    display: none;
+}
+option{
+border: 1px solid var(--black);
+}
+#editStatus{
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0px 0px 2px var(--black);
+    font-weight: 400;
+    font-size: 18px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    outline: none;
+    color: var(--black);
+    font-family: "Science Gothic", sans-serif;
+}   
+
+#editStatus:focus{
+    border: 2px solid var(--black);
+}       
+button{
+    background-color: var(--secondary1);
+    font-size: 14px;
+    background-color: none;
+    border: 2px dashed transparent;
+    padding: 2px 5px;
+    margin: 2px;
+    border-radius: 5px;
+    font-weight: 400;
+    cursor: pointer;
+    color: var(--white);
+    transition: 0.3s ease;
+}
+/* @media (max-width: 768px){
+    caption{
+        margin-bottom: 10px;
+    }
+    form{
+        display: flex;
+        margin: 5px; 
+        height: 400px;
+        width: 350px;
+        padding: 20px 0;
+    }
+    label,
+    label[for="url"],
+    label[for="username"],
+    label[for="password"]{
+        font-weight: 400;
+        font-size: 16px;
+        padding: 10px 15px;
+        outline: none;
+        color: var(--white);
+        border-radius: 5px;
+    }
+    input[type="email"],
+    input[type="url"],
+    input[type="text"],
+    input[type="password"]{
+        font-weight: 400;
+        font-size: 16px;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        outline: none;
+        color: var(--black);
+        font-family: "Science Gothic", sans-serif;
+    }
+    tr{
+        display: flex;
+        flex-direction: column;
+    }
+    .dash-cont>h1{
+        width: 100%;
+        font-size: 24px;
+    }
+    .dash-cont{
+        display: flex;
+        margin: 5px; 
+        height: 400px;
+        width: 350px;
+    }
+    .post-user-cont{
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .dis-cont{
+        width: 87%;
+    }
+}; */

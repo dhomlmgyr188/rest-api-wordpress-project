@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts | WP Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="posts.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="container mx-auto px-6 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-800">Posts Manager</h1>
+            <a href="dashboard.html" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition">← Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8 max-w-5xl">
+        
+        <div class="flex gap-4 mb-8 border-b border-slate-200 pb-1">
+            <button onclick="showPage('display')" class="px-6 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-t-lg transition focus:text-blue-600 focus:border-b-2 focus:border-blue-600">
+                All Posts
+            </button>
+            <button onclick="showPage('create')" class="px-6 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-t-lg transition focus:text-blue-600 focus:border-b-2 focus:border-blue-600">
+                Add New Post
+            </button>
+        </div>
+
+        <div id="globalMsg" class="hidden mb-4 p-4 rounded-lg"></div>
+
+        <div id="create" class="hidden posts bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h3 class="text-2xl font-bold text-slate-800 mb-6">Create New Post</h3>
+            <form id="createPost" class="space-y-6">
+                <div>
+                    <label for="createPostTitle" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+                    <input type="text" id="createPostTitle" placeholder="Enter post title" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label for="createPostContent" class="block text-sm font-medium text-slate-700 mb-1">Content</label>
+                    <textarea id="createPostContent" placeholder="Write something amazing..." required rows="6" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                </div>
+                
+                <p id="errorMsg" class="hidden"></p>
+
+                <div class="flex gap-4 pt-4">
+                    <button type="submit" data-status="publish" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition shadow-sm">Publish</button>
+                    <button type="submit" data-status="draft" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-2 rounded-lg font-medium transition">Save Draft</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="edit" class="hidden posts bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h3 class="text-2xl font-bold text-slate-800 mb-6">Edit Post</h3>
+            <form id="editPostForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="editTitle" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+                        <input type="text" id="editTitle" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="editSlug" class="block text-sm font-medium text-slate-700 mb-1">Slug</label>
+                        <input type="text" id="editSlug" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50">
+                    </div>
+                </div>
+                <div>
+                    <label for="editContent" class="block text-sm font-medium text-slate-700 mb-1">Content</label>
+                    <textarea id="editContent" rows="6" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                </div>
+                <div>
+                    <label for="editStatus" class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+                    <select id="editStatus" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="publish">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+                
+                <p id="editMsg" class="hidden"></p>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-medium transition shadow-sm w-full md:w-auto">Save Changes</button>
+            </form>
+        </div>
+
+        <div id="display" class="posts">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-800">All Posts</h3>
+                <select id="filterPosts" class="px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                    <option value="any">Filter: All</option>
+                    <option value="publish">Published</option>
+                    <option value="draft">Drafts</option>
+                </select>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <table id="displayPost" class="w-full text-left text-sm text-slate-600">
+                    <thead class="bg-slate-50 text-xs uppercase font-semibold text-slate-500">
+                        <tr>
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Title</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="postsTableBody" class="divide-y divide-slate-100">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="posts.js"></script>
+</body>
+</html>
